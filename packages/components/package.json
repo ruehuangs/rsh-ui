@@ -1,0 +1,21 @@
+{
+  "name": "@rsh-ui/components",
+  "private": true,
+  "version": "0.0.1",
+  "description": "all components are settled here",
+  "main": "index.ts",
+  "module": "index.ts",
+  "types": "index.ts",
+  "peerDependencies": {
+    "vue": "^3.5.48"
+  },
+  "dependencies": {
+    "@rsh-ui/constants": "workspace:*",
+    "@rsh-ui/hooks": "workspace:*",
+    "@rsh-ui/utils": "workspace:*",
+    "@vueuse/core": "^15.1.0"
+  },
+  "sideEffects": [
+    "*/style/*"
+  ]
+}

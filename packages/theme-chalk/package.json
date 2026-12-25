@@ -1,0 +1,20 @@
+{
+  "name": "@rsh-ui/theme-chalk",
+  "private": true,
+  "type": "module",
+  "version": "0.0.1",
+  "description": "rsh-ui default theme",
+  "main": "index.css",
+  "style": "index.css",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "tsx buildfile.ts"
+  },
+  "devDependencies": {
+    "@rsh-ui/build-utils": "workspace:*",
+    "lightningcss": "^1.33.0",
+    "sass-embedded": "^2.3.0",
+    "tinyglobby": "^0.2.17",
+    "tsx": "^4.23.16"
+  }
+}

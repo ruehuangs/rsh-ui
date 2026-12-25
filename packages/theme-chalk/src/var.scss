@@ -1,0 +1,41 @@
+@use 'common/var' as *;
+@use 'mixins/var' as *;
+@use 'mixins/mixins' as *;
+
+// :root css vars
+:root {
+  @include set-css-var-value('color-white', $color-white);
+  @include set-css-var-value('color-black', $color-black);
+
+  @each $type in (primary, success, warning, danger, error, info) {
+    @include set-css-color-type($colors, $type);
+  }
+
+  @each $key, $value in $text-color {
+    @include set-css-var-value(('text-color', $key), $value);
+  }
+  @each $key, $value in $border-color {
+    @include set-css-var-value(('border-color', $key), $value);
+  }
+  @each $key, $value in $fill-color {
+    @include set-css-var-value(('fill-color', $key), $value);
+  }
+  @each $key, $value in $bg-color {
+    @include set-css-var-value(('bg-color', $key), $value);
+  }
+  @each $key, $value in $border-radius {
+    @include set-css-var-value(('border-radius', $key), $value);
+  }
+  @each $key, $value in $font-size {
+    @include set-css-var-value(('font-size', $key), $value);
+  }
+  @each $key, $value in $common-component-size {
+    @include set-css-var-value(('component-size', $key), $value);
+  }
+
+  @include set-css-var-value('transition-duration', $transition-duration);
+  @include set-css-var-value(
+    'font-family',
+    "'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif"
+  );
+}

@@ -1,0 +1,171 @@
+@use 'sass:map';
+@use 'mixins/mixins' as *;
+@use 'mixins/var' as *;
+@use 'common/var' as *;
+
+@include b(button) {
+  @include set-component-css-var('button', $button);
+
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  height: getCssVar('component-size', 'default');
+  padding: 8px map.get($button-padding-horizontal, 'default');
+  font-family: getCssVar('font-family');
+  font-size: map.get($button-font-size, 'default');
+  font-weight: getCssVar('button', 'font-weight');
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  color: getCssVar('button', 'text-color');
+  background-color: getCssVar('button', 'bg-color');
+  border: 1px solid getCssVar('button', 'border-color');
+  border-radius: getCssVar('border-radius', 'base');
+  transition: 0.1s;
+
+  & + & {
+    margin-left: 12px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: getCssVar('button', 'hover-text-color');
+    background-color: getCssVar('button', 'hover-bg-color');
+    border-color: getCssVar('button', 'hover-border-color');
+  }
+
+  &:active {
+    color: getCssVar('button', 'active-text-color');
+    background-color: getCssVar('button', 'active-bg-color');
+    border-color: getCssVar('button', 'active-border-color');
+  }
+
+  @include when(disabled) {
+    &,
+    &:hover,
+    &:focus,
+    &:active {
+      color: getCssVar('button', 'disabled-text-color');
+      background-color: getCssVar('button', 'disabled-bg-color');
+      border-color: getCssVar('button', 'disabled-border-color');
+      cursor: not-allowed;
+    }
+  }
+
+  @include when(round) {
+    border-radius: getCssVar('border-radius', 'round');
+  }
+
+  @include when(circle) {
+    width: getCssVar('component-size', 'default');
+    padding: 8px;
+    border-radius: 50%;
+  }
+
+  @include e(loading) {
+    width: 1em;
+    height: 1em;
+    margin-right: 6px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: rsh-button-rotate 1s linear infinite;
+  }
+
+  // types
+  @each $type in (primary, success, warning, danger, info) {
+    @include m($type) {
+      @include css-var-from-global(
+        ('button', 'text-color'),
+        ('color', 'white')
+      );
+      @include css-var-from-global(('button', 'bg-color'), ('color', $type));
+      @include css-var-from-global(
+        ('button', 'border-color'),
+        ('color', $type)
+      );
+      @include css-var-from-global(
+        ('button', 'hover-text-color'),
+        ('color', 'white')
+      );
+      @include css-var-from-global(
+        ('button', 'hover-bg-color'),
+        ('color', $type, 'light-3')
+      );
+      @include css-var-from-global(
+        ('button', 'hover-border-color'),
+        ('color', $type, 'light-3')
+      );
+      @include css-var-from-global(
+        ('button', 'active-text-color'),
+        ('color', 'white')
+      );
+      @include css-var-from-global(
+        ('button', 'active-bg-color'),
+        ('color', $type, 'dark-2')
+      );
+      @include css-var-from-global(
+        ('button', 'active-border-color'),
+        ('color', $type, 'dark-2')
+      );
+      @include css-var-from-global(
+        ('button', 'disabled-text-color'),
+        ('color', 'white')
+      );
+      @include css-var-from-global(
+        ('button', 'disabled-bg-color'),
+        ('color', $type, 'light-5')
+      );
+      @include css-var-from-global(
+        ('button', 'disabled-border-color'),
+        ('color', $type, 'light-5')
+      );
+
+      @include when(plain) {
+        @include css-var-from-global(
+          ('button', 'text-color'),
+          ('color', $type)
+        );
+        @include css-var-from-global(
+          ('button', 'bg-color'),
+          ('color', $type, 'light-9')
+        );
+        @include css-var-from-global(
+          ('button', 'border-color'),
+          ('color', $type, 'light-5')
+        );
+        @include css-var-from-global(
+          ('button', 'hover-bg-color'),
+          ('color', $type)
+        );
+        @include css-var-from-global(
+          ('button', 'hover-border-color'),
+          ('color', $type)
+        );
+      }
+    }
+  }
+
+  // sizes
+  @each $size in (large, small) {
+    @include m($size) {
+      height: getCssVar('component-size', $size);
+      padding: 8px map.get($button-padding-horizontal, $size);
+      font-size: map.get($button-font-size, $size);
+
+      @include when(circle) {
+        width: getCssVar('component-size', $size);
+        padding: 8px;
+      }
+    }
+  }
+}
+
+@keyframes rsh-button-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

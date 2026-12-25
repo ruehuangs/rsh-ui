@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+
+# generated
+packages/rsh-ui/version.ts
+play/src/App.vue
+docs/.vitepress/cache
+docs/.vitepress/dist
+.eslintcache

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "outDir": "dist",
+    "target": "es2018",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUnusedLocals": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "rootDir": ".",
+    "types": [],
+    "paths": {
+      "@rsh-ui/components": ["./packages/components"],
+      "@rsh-ui/components/*": ["./packages/components/*"],
+      "@rsh-ui/constants": ["./packages/constants"],
+      "@rsh-ui/directives": ["./packages/directives"],
+      "@rsh-ui/hooks": ["./packages/hooks"],
+      "@rsh-ui/utils": ["./packages/utils"],
+      "@rsh-ui/utils/*": ["./packages/utils/*"],
+      "rsh-ui": ["./packages/rsh-ui"]
+    }
+  }
+}

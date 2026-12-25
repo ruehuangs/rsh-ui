@@ -1,0 +1,16 @@
+{
+  "name": "@rsh-ui/hooks",
+  "private": true,
+  "version": "0.0.1",
+  "main": "index.ts",
+  "module": "index.ts",
+  "types": "index.ts",
+  "peerDependencies": {
+    "vue": "^3.5.48"
+  },
+  "dependencies": {
+    "@rsh-ui/constants": "workspace:*",
+    "@rsh-ui/utils": "workspace:*",
+    "@vueuse/core": "^15.1.0"
+  }
+}

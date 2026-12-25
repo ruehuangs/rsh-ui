@@ -1,0 +1,65 @@
+@use 'config';
+@use 'sass:meta';
+@use 'sass:string';
+@use 'sass:math';
+@use 'sass:color';
+
+// BEM support Func
+@function selectorToString($selector) {
+  $selector: meta.inspect($selector);
+  $selector: string.slice($selector, 2, -2);
+  @return $selector;
+}
+
+@function containsModifier($selector) {
+  $selector: selectorToString($selector);
+  @return string.index($selector, config.$modifier-separator) != null;
+}
+
+@function containWhenFlag($selector) {
+  $selector: selectorToString($selector);
+  @return string.index($selector, '.' + config.$state-prefix) != null;
+}
+
+@function containPseudoClass($selector) {
+  $selector: selectorToString($selector);
+  @return string.index($selector, ':') != null;
+}
+
+@function hitAllSpecialNestRule($selector) {
+  @return containsModifier($selector) or containWhenFlag($selector) or
+    containPseudoClass($selector);
+}
+
+// joinVarName(('button', 'text-color')) => '--rsh-button-text-color'
+@function joinVarName($list) {
+  $name: '--' + config.$namespace;
+  @each $item in $list {
+    @if $item != '' {
+      $name: $name + '-' + $item;
+    }
+  }
+  @return $name;
+}
+
+// getCssVarName('button', 'text-color') => '--rsh-button-text-color'
+@function getCssVarName($args...) {
+  @return joinVarName($args);
+}
+
+// getCssVar('button', 'text-color') => var(--rsh-button-text-color)
+@function getCssVar($args...) {
+  @return var(#{joinVarName($args)});
+}
+
+// bem('block', 'element', 'modifier') => 'rsh-block__element--modifier'
+@function bem($block, $element: '', $modifier: '') {
+  $name: config.$namespace + config.$common-separator + $block;
+  @if $element != '' {
+    $name: $name + config.$element-separator + $element;
+  }
+  @if $modifier != '' {
+    $name: $name + config.$modifier-separator + $modifier;
+  }
+  @return $name;
+}

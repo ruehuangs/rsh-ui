@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["packages", "typings/style.d.ts"],
+  "exclude": ["**/dist", "**/buildfile.ts"]
+}
