@@ -3,6 +3,9 @@ import Basic from '../examples/prism-wall/basic.vue'
 import Pattern from '../examples/prism-wall/pattern.vue'
 import Custom from '../examples/prism-wall/custom.vue'
 import Camera from '../examples/prism-wall/camera.vue'
+import DateDemo from '../examples/prism-wall/date.vue'
+import TimeDemo from '../examples/prism-wall/time.vue'
+import TextDemo from '../examples/prism-wall/text.vue'
 </script>
 
 # PrismWall 三棱柱墙
@@ -45,6 +48,36 @@ import Camera from '../examples/prism-wall/camera.vue'
 
 <<< ../examples/prism-wall/camera.vue
 
+## 日期
+
+`rsh-prism-date` 用 3 × 5 点阵字体显示日期，默认格式 `YYYY-MM-DD`。不传 `value` 时显示今天，跨天自动更新；传了 `value` 就固定显示它。
+
+`format` 占位符：`YYYY` / `YY` 年，`MM` / `M` 月，`DD` / `D` 日，`HH` / `H` 时（24 小时），`hh` / `h` 时（12 小时），`mm` / `m` 分，`ss` / `s` 秒，`A` 为 `AM` / `PM`。方括号里的内容原样输出，如 `[TODAY] MM-DD`。
+
+<div class="demo"><DateDemo /></div>
+
+<<< ../examples/prism-wall/date.vue
+
+## 时间
+
+`rsh-prism-time` 默认格式 `HH:mm:ss`，每到整秒更新一次，只有变化的数字会翻转。为了每次翻转都能在 1 秒内转完，它的 `duration` 默认 `350`、`stagger` 默认 `15`。
+
+用 `H`、`h` 这类不补零的占位符且没传 `columns` 时，墙的宽度会随位数变化，整面墙会重建一次；固定 `columns` 可以避免。
+
+<div class="demo"><TimeDemo /></div>
+
+<<< ../examples/prism-wall/time.vue
+
+## 文字
+
+`rsh-prism-text` 显示任意文字。内置字体支持数字、A–Z（小写按大写显示）、空格和 `- : . , ! ? / + = ' _ ( ) %`，其余字符会被去掉。
+
+不传 `columns` / `rows` 时墙面随文字撑开；设定后按实际字宽自动换行，放不下的部分截掉。`getPrismTextCapacity(rows, columns)` 返回这个尺寸下最多能放几个字（按最宽的字形算），可以直接用作输入框的 `maxlength`。
+
+<div class="demo"><TextDemo /></div>
+
+<<< ../examples/prism-wall/text.vue
+
 ## API
 
 ### PrismWall Attributes
@@ -78,4 +111,39 @@ import Camera from '../examples/prism-wall/camera.vue'
 
 ### 无障碍
 
-画布本身不提供文字信息。图案有含义时，在组件上加 `role="img"` 和 `aria-label` 描述它。
+画布本身不提供文字信息。图案有含义时，在组件上加 `role="img"` 和 `aria-label` 描述它。`rsh-prism-text`、`rsh-prism-date`、`rsh-prism-time` 会自动加上，`aria-label` 为显示的文字。
+
+### PrismText Attributes
+
+支持 PrismWall 除 `pattern` 外的全部属性，另有：
+
+| 属性            | 说明                                                     | 类型                            | 默认值     |
+| --------------- | -------------------------------------------------------- | ------------------------------- | ---------- |
+| text            | 要显示的文字                                             | `string`                        | `''`       |
+| columns         | 横向棱柱数量；不传时单行显示，按文字宽度撑开             | `number`                        | —          |
+| rows            | 纵向棱柱数量；不传时按行数撑开                           | `number`                        | —          |
+| align           | 每行的水平对齐方式                                       | `'left' \| 'center' \| 'right'` | `'center'` |
+| text-face       | 笔画转到哪个面                                           | `0 \| 1 \| 2`                   | `1`        |
+| background-face | 底色转到哪个面                                           | `0 \| 1 \| 2`                   | `0`        |
+| font            | 点阵字体：`{ height, glyphs }`，`glyphs` 里 `'#'` 为笔画 | `PrismFont`                     | 3 × 5 字体 |
+
+### PrismDate / PrismTime Attributes
+
+支持 PrismText 除 `text` 外的全部属性，另有：
+
+| 属性   | 说明                                         | 类型                       | 默认值                                   |
+| ------ | -------------------------------------------- | -------------------------- | ---------------------------------------- |
+| format | 显示格式，占位符见上文                       | `string`                   | Date：`'YYYY-MM-DD'`；Time：`'HH:mm:ss'` |
+| value  | 固定显示的时间；不传时显示当前时间并自动更新 | `Date \| number \| string` | —                                        |
+
+PrismTime 的 `duration` 默认 `350`，`stagger` 默认 `15`。
+
+PrismText / PrismDate / PrismTime 的事件和插槽与 PrismWall 相同。
+
+### 工具函数
+
+| 函数                                  | 说明                                                |
+| ------------------------------------- | --------------------------------------------------- |
+| `getPrismTextCapacity(rows, columns)` | 该尺寸最多能显示的字数；任一参数不传时为 `Infinity` |
+| `formatPrismDate(value, format)`      | 按 `format` 格式化时间，无效日期返回 `''`           |
+| `sanitizePrismText(text)`             | 去掉字体里没有的字符，小写转大写                    |

@@ -104,6 +104,19 @@ describe('PrismWallScene', () => {
     expect(frontFace(wall, 0)).toBe(1)
   })
 
+  it('starts the stagger at the first prism that changes', () => {
+    // 只改右下角（第 5 个，r + c = 3）：不用等前面 3 × stagger
+    wall.setFaces(
+      [
+        [0, 0, 0],
+        [0, 0, 1],
+      ],
+      { duration: 100, stagger: 50 }
+    )
+    runFrame(wall, 1050)
+    expect(angleOf(wall, 5)).toBeLessThan(0)
+  })
+
   it('rebuilds instances when the grid changes', () => {
     wall.setGrid(3, 4)
     expect((wall as unknown as Internals).mesh.count).toBe(12)

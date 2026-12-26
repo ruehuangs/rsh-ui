@@ -145,6 +145,15 @@ export class PrismWallScene {
   /** 把每个棱柱转到目标面。始终朝同一方向转，转过的面数取最少 */
   setFaces(faces: PrismFace[][], { duration, stagger }: FlipOptions) {
     const now = performance.now()
+    // 延迟从第一个要翻的棱柱算起：只有局部变化（如时钟的秒位）时不用干等
+    let first = Infinity
+    for (let r = 0; r < this.rows; r++) {
+      for (let c = 0; c < this.columns; c++) {
+        if ((faces[r]?.[c] ?? 0) !== this.face[r * this.columns + c]) {
+          first = Math.min(first, r + c)
+        }
+      }
+    }
     let changed = false
     for (let r = 0; r < this.rows; r++) {
       for (let c = 0; c < this.columns; c++) {
@@ -157,7 +166,7 @@ export class PrismWallScene {
         this.from[i] = this.shown[i]
         this.to[i] -= steps * STEP
         if (duration > 0) {
-          this.start[i] = now + (r + c) * stagger
+          this.start[i] = now + (r + c - first) * stagger
           this.dur[i] = duration * (steps === 1 ? 1 : DOUBLE_STEP_FACTOR)
         } else {
           this.settle(i)
