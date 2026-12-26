@@ -57,6 +57,7 @@ cd dist/rsh-ui && npm publish
 
 ## 约定
 
+- 字体：阿里巴巴普惠体 3.0，字体文件不入库；本地调试把 woff2 放到 `play/public/fonts/` 或在本机安装字体，详见 docs/guide/quickstart.md
 - 类名前缀 `rsh-`，BEM：`rsh-button__text--xxx`，状态 `is-disabled`
 - 组件名 `RshXxx`，`defineOptions({ name: 'RshXxx' })`
 - 提交信息：`type(scope): subject`，scope 为 `packages/*`、`internal/*` 目录名或 docs / play / project / style / ci / types / deps；组件改动写 `feat(components): [button] xxx`

@@ -1,0 +1,6 @@
+// 本地调试加载阿里巴巴普惠体 3.0
+// 把官网下载的 AlibabaPuHuiTi-3-{55-Regular,65-Medium,85-Bold}.woff2 放到 play/public/fonts/
+// 已在本机安装字体可忽略（优先 local()）
+@use '@rsh-ui/theme-chalk/src/mixins/font' as *;
+
+@include font-face-puhuiti('/fonts');

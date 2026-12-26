@@ -12,3 +12,6 @@ play/src/App.vue
 docs/.vitepress/cache
 docs/.vitepress/dist
 .eslintcache
+
+# 阿里巴巴普惠体文件：授权不允许再分发，不入库
+play/public/fonts

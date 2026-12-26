@@ -1,0 +1,71 @@
+@use 'sass:list';
+@use 'sass:map';
+
+// 阿里巴巴普惠体 3.0：CSS font-weight -> 官方字重编号与名称
+// 对应官方文件名 AlibabaPuHuiTi-3-<编号>-<名称>.woff2
+$puhuiti-weights: (
+  100: (
+    35,
+    Thin,
+  ),
+  300: (
+    45,
+    Light,
+  ),
+  400: (
+    55,
+    Regular,
+  ),
+  500: (
+    65,
+    Medium,
+  ),
+  600: (
+    75,
+    SemiBold,
+  ),
+  700: (
+    85,
+    Bold,
+  ),
+  800: (
+    95,
+    ExtraBold,
+  ),
+) !default;
+
+/// 声明阿里巴巴普惠体 3.0 的 @font-face，family 与 $font-family 中的名称一致。
+///
+/// 字体授权不允许随组件库再分发，woff2 文件需使用方从官网
+/// https://www.alibabafonts.com/ 自行下载并托管到 $path 目录。
+/// 已在本机安装字体时优先使用 local()，不发请求。
+///
+/// @example scss
+///   @use 'rsh-ui/theme-chalk/src/mixins/font' as *;
+///   @include font-face-puhuiti('/fonts');
+///
+/// @param {String} $path - woff2 所在目录 URL，不带结尾 /
+/// @param {List} $weights - 需要的 CSS 字重，默认组件用到的 400 / 500 / 700
+@mixin font-face-puhuiti($path, $weights: (400, 500, 700)) {
+  @each $weight in $weights {
+    @if not map.has-key($puhuiti-weights, $weight) {
+      @error 'font-face-puhuiti: unsupported weight `#{$weight}`, expected one of #{map.keys($puhuiti-weights)}';
+    }
+
+    $info: map.get($puhuiti-weights, $weight);
+    $code: list.nth($info, 1);
+    $name: list.nth($info, 2);
+    $file: 'AlibabaPuHuiTi-3-#{$code}-#{$name}';
+
+    @font-face {
+      font-family: 'Alibaba PuHuiTi 3.0';
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+      src:
+        local('Alibaba PuHuiTi 3.0 #{$code} #{$name}'),
+        local('#{$file}'),
+        url('#{$path}/#{$file}.woff2') format('woff2');
+    }
+  }
+}

@@ -32,7 +32,8 @@
     "@rsh-ui/hooks": "workspace:*",
     "@rsh-ui/theme-chalk": "workspace:*",
     "@rsh-ui/utils": "workspace:*",
-    "@vueuse/core": "^15.1.0"
+    "@vueuse/core": "^15.1.0",
+    "animejs": "^5.1.0"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

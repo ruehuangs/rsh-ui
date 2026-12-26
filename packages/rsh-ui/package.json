@@ -79,7 +79,8 @@
     "vue": "^3.5.0"
   },
   "dependencies": {
-    "@vueuse/core": "^15.1.0"
+    "@vueuse/core": "^15.1.0",
+    "animejs": "^5.1.0"
   },
   "devDependencies": {
     "vue": "^3.5.48"

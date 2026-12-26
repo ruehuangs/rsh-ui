@@ -34,8 +34,5 @@
   }
 
   @include set-css-var-value('transition-duration', $transition-duration);
-  @include set-css-var-value(
-    'font-family',
-    "'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif"
-  );
+  @include set-css-var-value('font-family', $font-family);
 }
