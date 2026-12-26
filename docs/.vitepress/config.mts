@@ -24,6 +24,12 @@ export default defineConfig({
           text: 'Basic 基础组件',
           items: [{ text: 'Button 按钮', link: '/component/button' }],
         },
+        {
+          text: 'Display 展示组件',
+          items: [
+            { text: 'PrismWall 三棱柱墙', link: '/component/prism-wall' },
+          ],
+        },
       ],
     },
   },

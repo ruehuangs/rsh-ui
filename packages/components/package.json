@@ -14,7 +14,8 @@
     "@rsh-ui/hooks": "workspace:*",
     "@rsh-ui/utils": "workspace:*",
     "@vueuse/core": "^15.1.0",
-    "animejs": "^5.1.0"
+    "animejs": "^5.1.0",
+    "three": "^0.188.0"
   },
   "sideEffects": [
     "*/style/*"
