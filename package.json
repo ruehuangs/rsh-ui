@@ -36,6 +36,7 @@
     "animejs": "^5.1.0"
   },
   "devDependencies": {
+    "@ag-ui/client": "^1.0.8",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@rsh-ui/build": "workspace:*",

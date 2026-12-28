@@ -62,6 +62,7 @@ external 由 `packages/rsh-ui/package.json` 的 `dependencies` 和 `peerDependen
 ## 依赖规则（TECH-STACK.md）
 
 - 组件里 import 的运行时依赖必须加到 `packages/rsh-ui/package.json` 的 `dependencies`（构建时随之 external），以及实际使用它的子包。只用于开发的依赖加到根 `package.json`。Lint 插件加到 `internal/eslint-config`。
+- `@ag-ui/client` 是例外：可选 peerDependency（`peerDependenciesMeta.optional`），组件和 hook 只能 `import type`，运行时只调用传入的 agent 实例的方法，不进入任何构建产物。只用于 Chat 和 `useAgentChat`。
 - `three` 只用于 PrismWall 和 DodecaCalendar。`animejs` 只用于 SVG 画线序列，必须封装在 `@rsh-ui/hooks` 的 hook 中（计划中的 `use-line-draw`），组件不直接调用。能用 CSS 完成的效果不用 animejs。
 - 引入或移除技术栈时，同步更新 `TECH-STACK.md` 的状态表。
 

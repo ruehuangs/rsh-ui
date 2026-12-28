@@ -76,7 +76,13 @@
     "access": "public"
   },
   "peerDependencies": {
+    "@ag-ui/client": "^1.0.8",
     "vue": "^3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "@ag-ui/client": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@vueuse/core": "^15.1.0",

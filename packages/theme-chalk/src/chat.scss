@@ -1,0 +1,239 @@
+@use 'mixins/mixins' as *;
+
+$chat-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+@include b(chat) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  font-family: getCssVar('font-family');
+  font-size: getCssVar('font-size', 'base');
+  line-height: 1.6;
+  color: getCssVar('text-color-regular');
+  background-color: getCssVar('bg-color');
+  border: 1px solid getCssVar('border-color');
+  border-radius: getCssVar('border-radius', 'base');
+
+  @include e(list) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @include e(empty) {
+    margin: auto;
+    color: getCssVar('text-color-secondary');
+    text-align: center;
+  }
+
+  @include e(message) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    max-width: 80%;
+
+    // 用户消息：靠右，1px 轮廓线
+    @include m(user) {
+      align-self: flex-end;
+      align-items: flex-end;
+
+      @include e(bubble) {
+        padding: 6px 12px;
+        color: getCssVar('text-color-primary');
+        border: 1px solid getCssVar('border-color');
+        border-radius: getCssVar('border-radius', 'base');
+      }
+    }
+
+    // agent 回复：靠左，左侧 2px 竖线
+    @include m(assistant) {
+      align-self: flex-start;
+
+      @include e(bubble) {
+        min-height: 1.6em;
+        padding-left: 12px;
+        border-left: 2px solid getCssVar('border-color-lighter');
+      }
+    }
+
+    // 流式输出：末尾画一条闪烁的竖线光标
+    @include when(streaming) {
+      @include e(bubble) {
+        &::after {
+          content: '';
+          display: inline-block;
+          height: 1em;
+          margin-left: 2px;
+          vertical-align: text-bottom;
+          border-left: 2px solid getCssVar('text-color-primary');
+          animation: rsh-chat-blink 1s steps(1) infinite;
+        }
+      }
+    }
+  }
+
+  @include e(bubble) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  // 工具调用：1px 细线卡片
+  @include e(tool) {
+    align-self: stretch;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    font-size: getCssVar('font-size', 'small');
+    border: 1px solid getCssVar('border-color-lighter');
+    border-radius: getCssVar('border-radius', 'base');
+
+    @include when(pending) {
+      @include e(tool-name) {
+        &::before {
+          content: '';
+          box-sizing: border-box;
+          width: 1em;
+          height: 1em;
+          border: 2px solid currentColor;
+          border-right-color: transparent;
+          border-radius: 50%;
+          animation: rsh-chat-rotate 1s linear infinite;
+        }
+      }
+    }
+
+    // 失败：左侧 2px 状态色竖线（1px 边框 + 1px inset），同 Alert
+    @include when(error) {
+      border-color: getCssVar('color-danger');
+      box-shadow: inset 1px 0 0 getCssVar('color-danger');
+
+      @include e(tool-result) {
+        color: getCssVar('color-danger');
+      }
+    }
+  }
+
+  @include e(tool-name) {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-family: $chat-font-mono;
+    font-weight: 500;
+    color: getCssVar('text-color-primary');
+  }
+
+  @include e((tool-args, tool-result)) {
+    max-height: 160px;
+    margin: 4px 0 0;
+    overflow: auto;
+    font-family: $chat-font-mono;
+    font-size: getCssVar('font-size', 'extra-small');
+    line-height: 1.5;
+    color: getCssVar('text-color-secondary');
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  @include e(tool-result) {
+    padding-top: 4px;
+    border-top: 1px solid getCssVar('border-color-lighter');
+  }
+
+  // 运行失败：同 Alert，左侧 2px 状态色竖线加 1px 外框
+  @include e(error) {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    color: getCssVar('color-danger');
+    border: 1px solid getCssVar('color-danger');
+    border-radius: getCssVar('border-radius', 'base');
+    box-shadow: inset 1px 0 0 getCssVar('color-danger');
+  }
+
+  @include e(error-text) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @include e(footer) {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+    padding: 12px;
+    border-top: 1px solid getCssVar('border-color-lighter');
+  }
+
+  // 输入框：focus 时线变为主色并加粗到 2px（inset），不加外圈焦点环
+  @include e(input) {
+    flex: 1;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: getCssVar('component-size', 'default');
+    max-height: 160px;
+    padding: 4px 10px;
+    font: inherit;
+    line-height: 1.5;
+    color: getCssVar('text-color-regular');
+    resize: none;
+    field-sizing: content;
+    background-color: transparent;
+    border: 1px solid getCssVar('border-color');
+    border-radius: getCssVar('border-radius', 'base');
+    outline: none;
+    transition:
+      border-color 120ms ease-out,
+      box-shadow 120ms ease-out;
+
+    &::placeholder {
+      color: getCssVar('text-color-placeholder');
+    }
+
+    &:hover {
+      border-color: getCssVar('text-color-primary');
+    }
+
+    &:focus {
+      border-color: getCssVar('color-primary');
+      box-shadow: inset 0 0 0 1px getCssVar('color-primary');
+    }
+
+    &:disabled {
+      color: getCssVar('text-color-disabled');
+      cursor: not-allowed;
+      border-style: dashed;
+      border-color: getCssVar('border-color-light');
+    }
+  }
+}
+
+@keyframes rsh-chat-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rsh-chat-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .#{$namespace}-chat__message.is-streaming .#{$namespace}-chat__bubble::after,
+  .#{$namespace}-chat__tool.is-pending .#{$namespace}-chat__tool-name::before {
+    animation: none;
+  }
+
+  .#{$namespace}-chat__input {
+    transition: none;
+  }
+}

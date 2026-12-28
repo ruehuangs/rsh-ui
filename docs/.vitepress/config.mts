@@ -34,6 +34,10 @@ export default defineConfig({
             },
           ],
         },
+        {
+          text: 'AI 组件',
+          items: [{ text: 'Chat 对话', link: '/component/chat' }],
+        },
       ],
     },
   },
