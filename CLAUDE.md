@@ -62,7 +62,7 @@ external 由 `packages/rsh-ui/package.json` 的 `dependencies` 和 `peerDependen
 ## 依赖规则（TECH-STACK.md）
 
 - 组件里 import 的运行时依赖必须加到 `packages/rsh-ui/package.json` 的 `dependencies`（构建时随之 external），以及实际使用它的子包。只用于开发的依赖加到根 `package.json`。Lint 插件加到 `internal/eslint-config`。
-- `three` 只用于 PrismWall。`animejs` 只用于 SVG 画线序列，必须封装在 `@rsh-ui/hooks` 的 hook 中（计划中的 `use-line-draw`），组件不直接调用。能用 CSS 完成的效果不用 animejs。
+- `three` 只用于 PrismWall 和 DodecaCalendar。`animejs` 只用于 SVG 画线序列，必须封装在 `@rsh-ui/hooks` 的 hook 中（计划中的 `use-line-draw`），组件不直接调用。能用 CSS 完成的效果不用 animejs。
 - 引入或移除技术栈时，同步更新 `TECH-STACK.md` 的状态表。
 
 ## 设计规范
@@ -75,4 +75,5 @@ external 由 `packages/rsh-ui/package.json` 的 `dependencies` 和 `peerDependen
 - husky pre-commit 运行 lint-staged（eslint --fix + prettier）。
 - ESLint 强制 `consistent-type-imports`。按惯例 `import type` 单独一组，放在值 import 之后。`no-console` 为 warning，`internal/`、`scripts/`、测试和构建脚本除外。
 - 阿里巴巴普惠体字体文件不得入库或打包，授权不允许再分发。本地调试时放到已 gitignore 的 `play/public/fonts/`。
+- DodecaCalendar 的模型 `src/model.ts`（glb 的 base64）由 `model/dodecahedron.py` 生成，不要手改：`/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python packages/components/dodeca-calendar/model/dodecahedron.py`。节点名（`face-XX`、`hinge-XX`）和材质名（`dodeca-front`）是脚本与 `src/dodeca-model.ts` 之间的约定。
 - happy-dom 没有 WebGL，涉及 three.js 的测试需要 mock `WebGLRenderer`（见 `prism-wall/__tests__/scene.test.ts`）。运行时 WebGL 不可用时，`RshPrismWall` 显示 `fallback` 插槽。

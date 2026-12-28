@@ -1,4 +1,5 @@
 import { RshButton, RshButtonGroup } from '@rsh-ui/components/button'
+import { RshDodecaCalendar } from '@rsh-ui/components/dodeca-calendar'
 import {
   RshPrismDate,
   RshPrismText,
@@ -15,4 +16,5 @@ export default [
   RshPrismText,
   RshPrismDate,
   RshPrismTime,
+  RshDodecaCalendar,
 ] as Plugin[]

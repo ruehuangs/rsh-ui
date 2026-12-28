@@ -28,6 +28,10 @@ export default defineConfig({
           text: 'Display 展示组件',
           items: [
             { text: 'PrismWall 三棱柱墙', link: '/component/prism-wall' },
+            {
+              text: 'DodecaCalendar 十二面体日历',
+              link: '/component/dodeca-calendar',
+            },
           ],
         },
       ],
